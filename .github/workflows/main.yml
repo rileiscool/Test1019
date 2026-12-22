@@ -334,7 +334,7 @@ jobs:
           if ([string]::IsNullOrWhiteSpace($env:TS_KEY)) { throw 'Add TAILSCALE_AUTH_KEY to repository secrets.' }
           if ($env:RD_PASSWORD.Length -lt 12 -or $env:RD_PASSWORD -match '[\r\n]') { throw 'Add RUSTDESK_PASSWORD: at least 12 characters, no line breaks.' }
           Get-ChildItem scripts,desktop -Filter *.ps1 -Recurse | ForEach-Object {
-            $tokens = $null; $errors = $null [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errors) | Out-Null
+            $tokens = $null; $errors = $null [System.Management.Automation.Language.Parser]::ParseFile;($_.FullName,[ref]$tokens,[ref]$errors) | Out-Null
             if ($errors.Count) { throw ($errors | Out-String) }
           }
       - name: Install desktop experience
